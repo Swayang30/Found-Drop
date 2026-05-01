@@ -1,0 +1,667 @@
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --cream: #F2EDE4;
+  --cream-soft: #EDE6DA;
+
+  /* Hero overlay */
+  --walnut-dark: #2B221B;
+  --walnut: #3D3128;
+
+  /* Text */
+  --ink: #2A241F;
+  --ink-muted: #6B5F55;
+  --ink-subtle: #8B7F73;
+
+  /* Accents */
+  --taupe-btn: #6B5A4B;
+  --taupe-line: #C9BFB1;
+  --taupe-border: #B8AC9B;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --content-max: 1180px;
+  --gutter: 1.5rem;
+  --gutter-lg: 2.5rem;
+
+  /* Caps tracking */
+  --tracking-caps: 0.18em;
+}
+
+
+/* ============================================================
+   2. BASE RESETS
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--taupe-btn);
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+   3. UTILITIES
+   ============================================================ */
+
+/* Small caps subtitle */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+
+/* Section container */
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Section heading */
+.section-heading {
+  font-size: 1.75rem;
+  color: var(--ink);
+  margin: 0 0 1.5rem;
+}
+
+/* Hairline divider */
+.divider {
+  width: 60%;
+  max-width: var(--content-max);
+  height: 1px;
+  background: var(--taupe-line);
+  margin: 1rem auto;
+}
+
+/* Shared section vertical padding */
+.curated,
+.sourced,
+.comparison,
+.styling,
+.product {
+  padding: 3.5rem 0;
+}
+
+
+/* ============================================================
+   4. SCROLL ANIMATION
+   ============================================================ */
+
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ============================================================
+   5. SECTION: HERO
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 340px;
+  background-image: url("images/her.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem var(--gutter);
+  /* Override scroll animation for hero — always visible */
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 34, 27, 0.55);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  color: rgba(242, 237, 228, 0.85);
+  margin-bottom: 1rem;
+}
+
+.hero__heading {
+  font-size: 2.25rem;
+  color: var(--cream);
+  margin-bottom: 1.25rem;
+  line-height: 1.2;
+}
+
+.hero__body {
+  font-size: 0.9rem;
+  color: rgba(242, 237, 228, 0.8);
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* ============================================================
+   6. SECTION: CURATED WITH INTENTION
+   ============================================================ */
+
+.curated__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.curated__text {
+  order: 2;
+}
+
+.curated__image {
+  order: 1;
+}
+
+.curated__text p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.curated__text p:last-child {
+  margin-bottom: 0;
+}
+
+.curated__image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+
+/* ============================================================
+   7. SECTION: SOURCED BY TRACY
+   ============================================================ */
+
+.sourced__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.sourced__image {
+  order: 1;
+}
+
+.sourced__text {
+  order: 2;
+}
+
+.sourced__text p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.sourced__text p:last-child {
+  margin-bottom: 0;
+}
+
+.sourced__image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+
+/* ============================================================
+   8. SECTION: VINTAGE VS ANTIQUE
+   ============================================================ */
+
+.comparison__inner {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.comparison__eyebrow {
+  color: var(--ink);
+  margin-bottom: 2.5rem;
+}
+
+.comparison__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.comparison__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.comparison__col--right {
+  border-top: 1px solid var(--taupe-line);
+}
+
+.comparison__icon {
+  color: var(--ink-muted);
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+}
+
+.comparison__label {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
+}
+
+.comparison__age {
+  color: var(--ink-subtle);
+  margin-bottom: 0.75rem;
+}
+
+.comparison__desc {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  max-width: 340px;
+  text-align: center;
+  margin: 0;
+}
+
+
+/* ============================================================
+   9. SECTION: HOW WE STYLE
+   ============================================================ */
+
+.styling__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.styling__text {
+  order: 2;
+}
+
+.styling__image {
+  order: 1;
+}
+
+.styling__eyebrow {
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.styling__text p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.styling__text p:last-child {
+  margin-bottom: 0;
+}
+
+.styling__image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+
+/* ============================================================
+   10. SECTION: PRODUCT CARD
+   ============================================================ */
+
+.product__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Product card */
+.product__card {
+  background: var(--cream-soft);
+  border: 1px solid var(--taupe-border);
+  max-width: 360px;
+  width: 100%;
+}
+
+.product__card-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.product__card-body {
+  padding: 2rem;
+}
+
+.product__name {
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.product__price {
+  color: var(--ink);
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.product__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  width: 100%;
+  padding: 0.85rem 0;
+  letter-spacing: var(--tracking-caps);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.btn--filled {
+  background: var(--taupe-btn);
+  color: var(--cream);
+  border: none;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--taupe-border);
+}
+
+.btn__icon {
+  flex-shrink: 0;
+}
+
+.product__meta {
+  font-size: 0.75rem;
+  color: var(--ink-subtle);
+  text-align: center;
+  margin: 0 0 0.25rem;
+}
+
+.product__meta:last-child {
+  margin-bottom: 0;
+}
+
+/* Product copy */
+.product__copy p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.product__copy p.product__cta-line {
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 0;
+}
+
+
+/* ============================================================
+   11. SECTION: FOOTER CTA
+   ============================================================ */
+
+.footer-cta {
+  position: relative;
+  min-height: 220px;
+  background-image: url("images/footer-cta.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem var(--gutter);
+  /* Override scroll animation — keep visible */
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.footer-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 34, 27, 0.55);
+}
+
+.footer-cta__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 640px;
+}
+
+.footer-cta__heading {
+  font-size: 1.75rem;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.footer-cta__body {
+  font-size: 0.9rem;
+  color: rgba(242, 237, 228, 0.8);
+  margin-bottom: 1.75rem;
+}
+
+.footer-cta__btn {
+  background: var(--cream);
+  color: var(--ink);
+  letter-spacing: var(--tracking-caps);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.footer-cta__btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+   12. RESPONSIVE — min-width: 768px
+   ============================================================ */
+
+@media (min-width: 768px) {
+
+  /* Container */
+  .container {
+    padding: 0 var(--gutter-lg);
+  }
+
+  /* Section padding */
+  .curated,
+  .sourced,
+  .comparison,
+  .styling,
+  .product {
+    padding: 5rem 0;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 480px;
+    padding: 5rem var(--gutter-lg);
+  }
+
+  .hero__heading {
+    font-size: 3rem;
+  }
+
+  .hero__body {
+    font-size: 1rem;
+  }
+
+  /* Section heading */
+  .section-heading {
+    font-size: 1.75rem;
+  }
+
+  /* Curated */
+  .curated__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .curated__text {
+    order: 1;
+  }
+
+  .curated__image {
+    order: 2;
+  }
+
+  /* Sourced */
+  .sourced__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .sourced__image {
+    order: 1;
+  }
+
+  .sourced__text {
+    order: 2;
+  }
+
+  /* Comparison */
+  .comparison__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .comparison__col--right {
+    border-top: none;
+    border-left: 1px solid var(--taupe-line);
+  }
+
+  /* Styling */
+  .styling__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .styling__text {
+    order: 1;
+  }
+
+  .styling__image {
+    order: 2;
+  }
+
+  /* Product */
+  .product__grid {
+    grid-template-columns: auto 1fr;
+    gap: 4rem;
+  }
+
+  /* Footer CTA */
+  .footer-cta {
+    min-height: 260px;
+  }
+
+  .footer-cta__heading {
+    font-size: 2.25rem;
+  }
+}
